@@ -1,1 +1,145 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Bus Ticket Booking</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f2f2;
+            text-align: center;
+        }
+        .container {
+            width: 400px;
+            margin: auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 50px;
+            box-shadow: 0px 0px 10px gray;
+        }
+        select, input, button {
+            width: 90%;
+            padding: 10px;
+            margin: 10px;
+        }
+        .seats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin: 20px 0;
+        }
+        .seat {
+            padding: 10px;
+            background: lightgreen;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+        .seat.selected {
+            background: orange;
+        }
+        .seat.booked {
+            background: red;
+            cursor: not-allowed;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>🚌 Bus Ticket Booking</h2>
+
+    <label>From:</label>
+    <select id="from">
+        <option>Hyderabad</option>
+        <option>Vijayawada</option>
+        <option>Visakhapatnam</option>
+    </select>
+
+    <label>To:</label>
+    <select id="to">
+        <option>Hyderabad</option>
+        <option>Vijayawada</option>
+        <option>Visakhapatnam</option>
+    </select>
+
+    <label>Date:</label>
+    <input type="date" id="date">
+
+    <h3>Select Seats</h3>
+    <div class="seats" id="seats"></div>
+
+    <button onclick="bookTicket()">Book Ticket</button>
+
+    <h3 id="result"></h3>
+</div>
+
+<script>
+    const seatContainer = document.getElementById("seats");
+    let selectedSeats = [];
+
+    // Create 20 seats
+    for (let i = 1; i <= 20; i++) {
+        let seat = document.createElement("div");
+        seat.classList.add("seat");
+        seat.innerText = i;
+
+        seat.addEventListener("click", () => {
+            if (seat.classList.contains("booked")) return;
+
+            seat.classList.toggle("selected");
+
+            if (selectedSeats.includes(i)) {
+                selectedSeats = selectedSeats.filter(s => s !== i);
+            } else {
+                selectedSeats.push(i);
+            }
+        });
+
+        seatContainer.appendChild(seat);
+    }
+
+    function bookTicket() {
+        let from = document.getElementById("from").value;
+        let to = document.getElementById("to").value;
+        let date = document.getElementById("date").value;
+
+        if (selectedSeats.length === 0) {
+            alert("Please select at least one seat");
+            return;
+        }
+
+        document.getElementById("result").innerHTML =
+            `✅ Booking Confirmed! <br>
+             From: ${from} <br>
+             To: ${to} <br>
+             Date: ${date} <br>
+             Seats: ${selectedSeats.join(", ")}`;
+
+        // Mark seats as booked
+        document.querySelectorAll(".seat").forEach(seat => {
+            let num = parseInt(seat.innerText);
+            if (selectedSeats.includes(num)) {
+                seat.classList.remove("selected");
+                seat.classList.add("booked");
+            }
+        });
+
+        selectedSeats = [];
+    }
+</script>
+<h3>Current Time:</h3>
+<p id="time"></p>
+
+<script>
+function updateTime() {
+    const now = new Date();
+    document.getElementById("time").innerText = now.toLocaleString();
+}
+setInterval(updateTime, 1000);
+updateTime();
+</script>
+
+</body>
+</html>
